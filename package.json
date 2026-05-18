@@ -1,0 +1,14 @@
+{
+  "name": "smart-edu-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Installable smart education PWA for grades 1-12 with exam simulation, AI grading mock, OCR mock, credits, flashcards, and print-ready A4 exams.",
+  "scripts": {
+    "build": "node scripts/validate-question-bank.js && node scripts/verify-build.js",
+    "validate:bank": "node scripts/validate-question-bank.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

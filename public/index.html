@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>EduTouch Exam</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="appShell">
+      <section id="home" class="screen active">
+        <header class="hero">
+          <img src="/hero-exam.jpg" alt="" class="hero-image">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-top">
+              <div class="app-pill">
+                <img src="/icon.svg" alt="">
+                <span>EduTouch</span>
+              </div>
+              <button id="installBtn" class="hero-btn" hidden>Cài app</button>
+            </div>
+            <p class="welcome">Ứng dụng thi cảm ứng</p>
+            <h1>Luyện đề như giấy thật, chấm bài bằng AI.</h1>
+            <p class="hero-copy">Lớp 1-12 · mọi môn học · đề A4 · bút cảm ứng · flashcards câu sai.</p>
+            <div class="hero-stats">
+              <div><strong id="heroCredits">24</strong><span>lượt AI</span></div>
+              <div><strong>1200+</strong><span>kiểu câu hỏi</span></div>
+              <div><strong>PWA</strong><span>cài như app</span></div>
+            </div>
+          </div>
+        </header>
+
+        <main class="home-main">
+          <section class="quick-grid">
+            <button id="openGenerator" class="quick-card blue">
+              <span>AI</span>
+              <strong>Tạo đề mới</strong>
+              <small>Random theo môn, lớp, độ khó</small>
+            </button>
+            <button id="openOcr" class="quick-card green">
+              <span>OCR</span>
+              <strong>Tải đề lên</strong>
+              <small>Ảnh, PDF, Word thành đề thi</small>
+            </button>
+            <button id="openPractice" class="quick-card violet">
+              <span>FC</span>
+              <strong>Ôn câu sai</strong>
+              <small>Flashcards, badges, điểm</small>
+            </button>
+            <button id="openLibrary" class="quick-card amber">
+              <span>KB</span>
+              <strong>Thư viện kiểu câu hỏi thi</strong>
+              <small>Xem câu mẫu, đáp án, mẹo</small>
+            </button>
+            <button id="resetCredits" class="quick-card gray">
+              <span>↻</span>
+              <strong>Reset demo</strong>
+              <small>Làm mới credits local</small>
+            </button>
+          </section>
+
+          <section id="generatorPanel" class="sheet-card">
+            <div class="section-head">
+              <div>
+                <p>Tạo đề thông minh</p>
+                <h2>Chọn cấu hình bài thi</h2>
+              </div>
+              <div id="creditChip" class="credit-chip">24/24 lượt</div>
+            </div>
+
+            <div class="field-block">
+              <label>Môn học</label>
+              <div class="subject-pills" id="subjectPills"></div>
+            </div>
+
+            <div class="selector-row">
+              <label>
+                Lớp
+                <select id="gradeSelect"></select>
+              </label>
+              <label>
+                Độ khó
+                <select id="difficultySelect">
+                  <option value="easy">Dễ</option>
+                  <option value="normal" selected>Bình thường</option>
+                  <option value="hard">Khó</option>
+                  <option value="very_hard">Rất khó</option>
+                </select>
+              </label>
+            </div>
+
+            <button id="generateExam" class="primary-action">Tạo đề và vào phòng thi</button>
+            <p class="microcopy">Mỗi lần tạo đề dùng 1 lượt AI. Nếu chưa cấu hình OpenAI/KV, hệ thống sẽ báo lỗi thay vì tạo dữ liệu giả.</p>
+          </section>
+
+          <section class="exam-list">
+            <div class="section-head compact-head">
+              <div>
+                <p>Đề gần nhất</p>
+                <h2>Phòng thi mẫu</h2>
+              </div>
+              <button id="continueExam" class="text-btn" disabled>Vào thi</button>
+            </div>
+            <article id="latestExamCard" class="exam-card empty">
+              <div>
+                <span class="tag">Chưa có đề</span>
+                <h3>Tạo hoặc OCR một đề để bắt đầu.</h3>
+                <p>App sẽ mở phòng thi có timer, tiến độ, nháp và chấm bài.</p>
+              </div>
+            </article>
+          </section>
+        </main>
+      </section>
+
+      <section id="exam" class="screen exam-screen">
+        <header class="exam-topbar">
+          <button id="backHome" class="icon-btn" aria-label="Về trang chủ">←</button>
+          <div class="exam-titlebar">
+            <strong id="examTitle">Phòng thi</strong>
+            <span id="examProgressText">0/0 câu đã trả lời</span>
+          </div>
+          <button id="printExam" class="icon-btn" aria-label="In đề">⎙</button>
+          <div class="timer" id="timer">00:00</div>
+          <div class="progress-track"><div id="examProgressBar"></div></div>
+        </header>
+
+        <main class="exam-main">
+          <article class="touch-paper" id="paper">
+            <div class="paper-empty">
+              <h2>Chưa có đề thi</h2>
+              <p>Quay về trang chủ để tạo đề hoặc OCR tài liệu.</p>
+            </div>
+          </article>
+        </main>
+
+        <footer class="bottom-bar">
+          <button id="toggleMath" class="tool-btn">∑<span>Toán</span></button>
+          <button id="openScratch" class="tool-btn">✎<span>Nháp</span></button>
+          <button id="submitExam" class="submit-btn" disabled>Nộp bài 0/0</button>
+        </footer>
+
+        <aside id="mathPanel" class="math-panel" hidden>
+          <div class="sheet-handle"></div>
+          <div class="panel-row">
+            <strong>Bàn phím tự luận</strong>
+            <button id="closeMath" class="mini-btn">Đóng</button>
+          </div>
+          <div class="math-toolbar" aria-label="Thanh nhập ký hiệu">
+            <button data-insert="frac">a/b</button>
+            <button data-insert="pow">xⁿ</button>
+            <button data-insert="sub">xₙ</button>
+            <button data-insert="√">√</button>
+            <button data-insert="nthroot">ⁿ√</button>
+            <button data-insert="∑">∑</button>
+            <button data-insert="∫">∫</button>
+            <button data-insert="lim">lim</button>
+            <button data-insert="matrix">2×2</button>
+            <button data-insert="vector">→</button>
+            <button data-insert="chem">H₂O</button>
+            <button data-insert="≤">≤</button>
+            <button data-insert="≥">≥</button>
+            <button data-insert="≠">≠</button>
+            <button data-insert="π">π</button>
+            <button data-insert="∞">∞</button>
+            <button data-insert="()">()</button>
+          </div>
+          <div id="mathEditor" class="math-editor" contenteditable="true" aria-label="Nhập phân số và ký hiệu toán"></div>
+          <div class="math-preview-row">
+            <button id="insertMathToAnswer" class="secondary-action">Chèn vào câu đang làm</button>
+            <button id="clearMathEditor" class="mini-btn">Xóa ô nhập</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="ocr" class="screen">
+        <header class="simple-topbar">
+          <button class="icon-btn" data-go="home">←</button>
+          <div><strong>OCR đề thi</strong><span>Module tách riêng backend</span></div>
+        </header>
+        <main class="home-main">
+          <section class="sheet-card">
+            <div class="section-head">
+              <div>
+                <p>Ảnh / PDF / Word</p>
+                <h2>Chuyển tài liệu thành đề web</h2>
+              </div>
+              <div class="credit-chip" id="ocrCreditChip">24/24 lượt</div>
+            </div>
+            <input id="ocrFile" type="file" accept="image/*,.pdf,.doc,.docx">
+            <button id="runOcr" class="primary-action">Chạy OCR</button>
+            <button id="useOcrExam" class="secondary-action" disabled>Mở đề vừa OCR</button>
+          </section>
+          <section class="sheet-card">
+            <div class="section-head compact-head">
+              <div>
+                <p>Kết quả</p>
+                <h2>Đề nhận dạng</h2>
+              </div>
+            </div>
+            <div id="ocrResult" class="result-box">Chưa có tài liệu nào được xử lý.</div>
+          </section>
+        </main>
+      </section>
+
+      <section id="practice" class="screen">
+        <header class="simple-topbar">
+          <button class="icon-btn" data-go="home">←</button>
+          <div><strong>Ôn luyện</strong><span>Flashcards · badges · câu khó</span></div>
+        </header>
+        <main class="home-main">
+          <section class="practice-score">
+            <div class="score-ring"><strong id="gameScore">0</strong><span>điểm</span></div>
+            <div>
+              <p>Game hóa</p>
+              <h2>Lật thẻ để cộng điểm, lặp lại câu khó để nhớ lâu.</h2>
+              <div id="badges" class="badges"></div>
+            </div>
+          </section>
+          <section class="sheet-card">
+            <div class="section-head">
+              <div>
+                <p>Flashcards</p>
+                <h2>Thẻ câu sai và mẹo giải</h2>
+              </div>
+              <button id="makeFlashcards" class="text-btn">Tạo thẻ</button>
+            </div>
+            <div class="action-row">
+              <button id="repeatHard" class="secondary-action">Lặp lại câu khó</button>
+            </div>
+            <div id="flashcards" class="flashcard-grid"></div>
+          </section>
+        </main>
+      </section>
+
+      <section id="library" class="screen">
+        <header class="simple-topbar">
+          <button class="icon-btn" data-go="home">←</button>
+          <div><strong>Thư viện kiểu câu hỏi thi</strong><span>Câu mẫu cụ thể · đáp án · cách giải · mẹo</span></div>
+        </header>
+        <main class="library-main">
+          <section class="sheet-card library-filters">
+            <div class="section-head">
+              <div>
+                <p>Kho kiểu câu hỏi thi</p>
+                <h2 id="libraryCount">Đang tải thư viện</h2>
+              </div>
+              <button id="reloadLibrary" class="text-btn">Tải lại</button>
+            </div>
+            <div class="selector-row">
+              <label>
+                Môn
+                <select id="librarySubject"></select>
+              </label>
+              <label>
+                Lớp
+                <select id="libraryGrade"></select>
+              </label>
+            </div>
+            <div class="selector-row">
+              <label>
+                Dạng câu
+                <select id="libraryType"></select>
+              </label>
+              <label>
+                Phân loại lớn
+                <select id="libraryCategory"></select>
+              </label>
+            </div>
+            <div class="selector-row">
+              <label>
+                Phân loại nhỏ
+                <select id="librarySubcategory"></select>
+              </label>
+              <label>
+                Độ khó
+                <select id="libraryDifficulty"></select>
+              </label>
+            </div>
+            <div class="selector-row">
+              <label>
+                Tìm kiếm
+                <input id="librarySearch" type="search" placeholder="phân số, bảng số liệu...">
+              </label>
+            </div>
+          </section>
+          <section id="libraryGrid" class="library-grid"></section>
+        </main>
+      </section>
+    </div>
+
+    <div id="scratchOverlay" class="scratch-overlay" hidden>
+      <header>
+        <div><strong>Giấy nháp</strong><span>Viết bằng bút cảm ứng hoặc chuột</span></div>
+        <div class="scratch-actions">
+          <button id="undoScratch" class="mini-btn">Hoàn tác</button>
+          <button id="clearScratch" class="mini-btn danger">Xóa</button>
+          <button id="closeScratch" class="mini-btn dark">Đóng</button>
+        </div>
+      </header>
+      <canvas id="scratchCanvas" width="1400" height="900" aria-label="Giấy nháp kẻ ô"></canvas>
+    </div>
+
+    <dialog id="gradeDialog">
+      <button class="close-btn" id="closeGrade" aria-label="Đóng">×</button>
+      <div id="gradeResult"></div>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

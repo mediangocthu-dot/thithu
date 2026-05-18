@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "subjects": ["Toán", "Văn", "Anh", "Lý", "Hóa", "Sinh", "Sử", "Địa", "Tin học", "GDCD"],
+  "gradeBands": [
+    { "id": "primary", "label": "Lớp 1-5", "min": 1, "max": 5 },
+    { "id": "lower-secondary", "label": "Lớp 6-9", "min": 6, "max": 9 },
+    { "id": "upper-secondary", "label": "Lớp 10-12", "min": 10, "max": 12 }
+  ],
+  "methods": [
+    {
+      "id": "mc-eliminate",
+      "name": "Loại trừ đáp án",
+      "appliesTo": ["multiple-choice"],
+      "steps": ["Gạch dữ kiện chính", "Loại đáp án trái dữ kiện", "Thử lại đáp án còn lại", "Kiểm tra đơn vị hoặc ngữ cảnh"],
+      "quickCheck": "Nếu đáp án không dùng hết dữ kiện quan trọng, khả năng cao là sai.",
+      "tip": "Đừng chọn đáp án chỉ vì nhìn quen; luôn đối chiếu với từ khóa trong đề."
+    },
+    {
+      "id": "essay-claim-evidence",
+      "name": "Ý chính - dẫn chứng - kết luận",
+      "appliesTo": ["essay", "reading", "social"],
+      "steps": ["Viết câu chủ đề", "Nêu 1-2 dẫn chứng", "Giải thích vì sao dẫn chứng khớp", "Chốt lại bằng kết luận ngắn"],
+      "quickCheck": "Câu trả lời thiếu dẫn chứng hoặc thiếu kết luận thường chưa đủ điểm.",
+      "tip": "Mỗi ý nên trả lời đủ: nói gì, chứng minh bằng gì, kết luận ra sao."
+    },
+    {
+      "id": "math-given-plan-solve",
+      "name": "Dữ kiện - công thức - giải - kết luận",
+      "appliesTo": ["calculation", "geometry", "science"],
+      "steps": ["Liệt kê dữ kiện", "Chọn công thức hoặc quan hệ", "Thay số từng bước", "Ghi kết luận có đơn vị"],
+      "quickCheck": "Nếu kết quả không có đơn vị hoặc không trả lời đúng điều đề hỏi, cần sửa.",
+      "tip": "Viết dữ kiện trước giúp tránh nhầm công thức."
+    },
+    {
+      "id": "table-read-trend",
+      "name": "Đọc bảng số liệu",
+      "appliesTo": ["data-table", "science", "social"],
+      "steps": ["Đọc tên bảng", "Đọc đơn vị", "So sánh số lớn/nhỏ hoặc xu hướng", "Dẫn ít nhất một số liệu để chứng minh"],
+      "quickCheck": "Nhận xét không có số liệu minh chứng thường là nhận xét yếu.",
+      "tip": "Luôn viết: tăng/giảm/ổn định + số liệu cụ thể."
+    },
+    {
+      "id": "diagram-observe-label",
+      "name": "Đọc sơ đồ/hình vẽ",
+      "appliesTo": ["diagram", "geometry", "science"],
+      "steps": ["Nhìn chú thích", "Xác định quan hệ giữa các phần", "Đối chiếu câu hỏi", "Trình bày bằng mũi tên hoặc câu ngắn"],
+      "quickCheck": "Nếu chưa dùng chú thích trong hình, câu trả lời có thể thiếu ý.",
+      "tip": "Sơ đồ luôn có thông tin ẩn trong mũi tên, nhãn hoặc tỉ lệ."
+    },
+    {
+      "id": "language-pattern",
+      "name": "Nhận diện mẫu câu",
+      "appliesTo": ["english", "grammar", "writing"],
+      "steps": ["Xác định chủ ngữ", "Xác định thì hoặc cấu trúc", "So khớp động từ/từ loại", "Đọc lại câu hoàn chỉnh"],
+      "quickCheck": "Nếu chủ ngữ số ít hiện tại đơn, động từ thường cần s/es.",
+      "tip": "Đọc cả câu, đừng chỉ nhìn chỗ trống."
+    }
+  ],
+  "questionTypeSeeds": [
+    { "id": "math-fraction-equivalent", "subject": "Toán", "type": "multiple-choice", "skill": "phân số tương đương", "methodId": "mc-eliminate", "difficulty": "normal" },
+    { "id": "math-fraction-simplify", "subject": "Toán", "type": "calculation", "skill": "rút gọn phân số", "methodId": "math-given-plan-solve", "difficulty": "normal" },
+    { "id": "math-geometry-perimeter", "subject": "Toán", "type": "geometry", "skill": "chu vi hình học", "methodId": "math-given-plan-solve", "difficulty": "normal" },
+    { "id": "math-word-problem", "subject": "Toán", "type": "calculation", "skill": "bài toán có lời văn", "methodId": "math-given-plan-solve", "difficulty": "hard" },
+    { "id": "literature-reading-main-idea", "subject": "Văn", "type": "reading", "skill": "ý chính đoạn văn", "methodId": "essay-claim-evidence", "difficulty": "normal" },
+    { "id": "literature-short-paragraph", "subject": "Văn", "type": "essay", "skill": "viết đoạn văn", "methodId": "essay-claim-evidence", "difficulty": "normal" },
+    { "id": "literature-argument", "subject": "Văn", "type": "essay", "skill": "lập luận và dẫn chứng", "methodId": "essay-claim-evidence", "difficulty": "hard" },
+    { "id": "english-grammar-s-v", "subject": "Anh", "type": "grammar", "skill": "chia động từ", "methodId": "language-pattern", "difficulty": "normal" },
+    { "id": "english-vocabulary-context", "subject": "Anh", "type": "multiple-choice", "skill": "từ vựng theo ngữ cảnh", "methodId": "mc-eliminate", "difficulty": "normal" },
+    { "id": "english-short-writing", "subject": "Anh", "type": "writing", "skill": "viết đoạn ngắn", "methodId": "language-pattern", "difficulty": "normal" },
+    { "id": "physics-formula", "subject": "Lý", "type": "science", "skill": "chọn công thức", "methodId": "math-given-plan-solve", "difficulty": "normal" },
+    { "id": "physics-graph", "subject": "Lý", "type": "data-table", "skill": "đọc đồ thị", "methodId": "table-read-trend", "difficulty": "hard" },
+    { "id": "physics-diagram", "subject": "Lý", "type": "diagram", "skill": "phân tích lực/sơ đồ", "methodId": "diagram-observe-label", "difficulty": "hard" },
+    { "id": "chemistry-reaction", "subject": "Hóa", "type": "science", "skill": "phương trình phản ứng", "methodId": "math-given-plan-solve", "difficulty": "normal" },
+    { "id": "chemistry-identify", "subject": "Hóa", "type": "multiple-choice", "skill": "nhận biết chất", "methodId": "mc-eliminate", "difficulty": "hard" },
+    { "id": "biology-system", "subject": "Sinh", "type": "diagram", "skill": "sơ đồ hệ cơ quan", "methodId": "diagram-observe-label", "difficulty": "normal" },
+    { "id": "biology-explain", "subject": "Sinh", "type": "science", "skill": "giải thích hiện tượng", "methodId": "essay-claim-evidence", "difficulty": "hard" },
+    { "id": "history-timeline", "subject": "Sử", "type": "social", "skill": "mốc thời gian", "methodId": "essay-claim-evidence", "difficulty": "normal" },
+    { "id": "history-cause-effect", "subject": "Sử", "type": "essay", "skill": "nguyên nhân - kết quả", "methodId": "essay-claim-evidence", "difficulty": "hard" },
+    { "id": "geography-map", "subject": "Địa", "type": "diagram", "skill": "đọc bản đồ", "methodId": "diagram-observe-label", "difficulty": "normal" },
+    { "id": "geography-data-table", "subject": "Địa", "type": "data-table", "skill": "nhận xét bảng số liệu", "methodId": "table-read-trend", "difficulty": "normal" },
+    { "id": "informatics-algorithm", "subject": "Tin học", "type": "multiple-choice", "skill": "tư duy thuật toán", "methodId": "mc-eliminate", "difficulty": "normal" },
+    { "id": "civics-situation", "subject": "GDCD", "type": "social", "skill": "xử lý tình huống", "methodId": "essay-claim-evidence", "difficulty": "normal" }
+  ],
+  "examBlueprintRules": {
+    "defaultQuestionCounts": {
+      "multipleChoice": 5,
+      "written": 3
+    },
+    "variationAxes": ["grade", "difficulty", "questionCount", "questionOrder", "context", "numbers", "readingText", "diagramSpec", "rubric"]
+  }
+}

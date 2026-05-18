@@ -1,0 +1,19 @@
+{
+  "name": "Smart Edu PWA",
+  "short_name": "SmartEdu",
+  "description": "Ứng dụng học thông minh cho lớp 1-12, mô phỏng giấy thi, AI chấm bài, OCR, flashcards và gamification.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
